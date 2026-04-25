@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد د. ليانا جابر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle, #fff5f8 0%, #ffe6f2 100%);
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* واجهة البدء لتفعيل الصوت */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #d63384;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        #overlay button {
+            padding: 15px 30px;
+            font-size: 24px;
+            font-family: 'Cairo', sans-serif;
+            background: white;
+            color: #d63384;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 2px solid #fff;
+            max-width: 80%;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 70px);
+            color: #d63384;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: clamp(20px, 4vw, 35px);
+            color: #555;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .date {
+            font-weight: 900;
+            color: #b0246b;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .floating {
+            position: fixed;
+            bottom: -100px;
+            animation: floatUp linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="startCelebration()">
+        <h1>26 / 4</h1>
+        <p>اضغطي هنا لبدء الاحتفال</p>
+        <button>فتح التهنئة ✨</button>
+    </div>
+
+    <div class="container" id="content" style="display:none;">
+        <span class="date">26 أبريل</span>
+        <h1>كل عام وأنتِ بخير د. ليانا جابر</h1>
+        <h2>إلى القائدة والقدوة.. <br> نبارك لكِ يوم ميلادك، متمنين لكِ دوام التألق والنجاح في مسيرتكِ التربوية المعطاء.</h2>
+        <h2 style="font-size: 24px; color: #d63384;">مع خالص المودة والتقدير</h2>
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startCelebration() {
+            // إخفاء طبقة البدء وإظهار المحتوى
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+
+            // تشغيل الموسيقى
+            const music = document.getElementById("music");
+            music.play().catch(e => console.log("الصوت يحتاج تفاعل: ", e));
+
+            // تفعيل العناصر المتطايرة بكثافة
+            setInterval(createEmoji, 200);
+        }
+
+        const emojis = ["🌸", "✨", "🎂", "🎈", "💖", "⭐", "🎊", "🌹"];
+
+        function createEmoji() {
+            const emoji = document.createElement("div");
+            emoji.classList.add("floating");
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // توزيع عشوائي على عرض الصفحة
+            emoji.style.left = Math.random() * 100 + "vw";
+            
+            // أحجام مختلفة لملء الفراغ
+            const size = Math.random() * 30 + 20;
+            emoji.style.fontSize = size + "px";
+            
+            // سرعات مختلفة
+            const duration = (Math.random() * 4 + 4);
+            emoji.style.animationDuration = duration + "s";
+            
+            document.body.appendChild(emoji);
+
+            // إزالة العنصر بعد انتهاء الحركة
+            setTimeout(() => {
+                emoji.remove();
+            }, duration * 1000);
+        }
+    </script>
+
+</body>
+</html>
